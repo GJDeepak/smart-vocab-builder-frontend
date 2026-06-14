@@ -4,8 +4,7 @@ import { useAuth } from "../context/AuthContext";
 export default function ProtectedRoute({
   children,
 }) {
-  const { isAuthenticated } =
-    useAuth();
+  const { isAuthenticated } = useAuth();
 
   if (!isAuthenticated) {
     return (

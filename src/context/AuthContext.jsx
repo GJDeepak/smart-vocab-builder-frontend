@@ -1,35 +1,27 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const AuthContext = createContext(null);
 
-export const AuthProvider = ({
-  children,
-}) => {
-  const [token, setToken] = useState(
-    localStorage.getItem("token")
-  );
+export const AuthProvider = ({ children }) => {
+  const [token, setToken] = useState(localStorage.getItem("token"));
 
   const [user, setUser] = useState(
-    JSON.parse(
-      localStorage.getItem("user") || "null"
-    )
+    JSON.parse(localStorage.getItem("user") || "null")
   );
 
-  const login = (data) => {
-    localStorage.setItem(
-      "token",
-      data.token
-    );
+  const register = (data) => {
+    localStorage.setItem("token", data.token);
 
-    localStorage.setItem(
-      "user",
-      JSON.stringify(data.user)
-    );
+    localStorage.setItem("user", JSON.stringify(data.user));
+
+    setToken(data.token);
+    setUser(data.user);
+  };
+
+  const login = (data) => {
+    localStorage.setItem("token", data.token);
+
+    localStorage.setItem("user", JSON.stringify(data.user));
 
     setToken(data.token);
     setUser(data.user);
@@ -44,11 +36,9 @@ export const AuthProvider = ({
   };
 
   useEffect(() => {
-    const storedToken =
-      localStorage.getItem("token");
+    const storedToken = localStorage.getItem("token");
 
-    const storedUser =
-      localStorage.getItem("user");
+    const storedUser = localStorage.getItem("user");
 
     if (storedToken) {
       setToken(storedToken);
@@ -64,6 +54,7 @@ export const AuthProvider = ({
       value={{
         token,
         user,
+        register,
         login,
         logout,
         isAuthenticated: !!token,

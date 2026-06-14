@@ -8,14 +8,15 @@ const getAuthHeaders = () => ({
 });
 
 export const getWords = async () => {
-  const response = await fetch(
-    `${API_URL}/words`,
-    {
-      headers: getAuthHeaders(),
-    }
-  );
+  const response = await fetch(`${API_URL}/words`,{
+    headers: getAuthHeaders(),
+  }) || [];
 
   const data = await response.json();
+
+  if (!data.data) {
+    data.data = [];
+  }
 
   if (!response.ok) {
     throw new Error(

@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 
 import { loginUser } from "../api/auth.api";
 import { useAuth } from "../context/AuthContext";
+import "../PageCss/LoginPage.css";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -15,8 +16,7 @@ export default function LoginPage() {
     password: "",
   });
 
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm((prev) => ({
@@ -32,68 +32,82 @@ export default function LoginPage() {
     try {
       setLoading(true);
 
-      const data =
-        await loginUser(form);
+      const data = await loginUser(form);
 
       login(data);
 
-      toast.success(
-        "Login successful"
-      );
+      toast.success("Login successful");
 
       navigate("/dashboard");
     } catch (error) {
       toast.error(error.message);
+      if(error.message === "User not found") {
+        navigate("/register");
+      }
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex justify-center items-center px-4">
-      <div className="bg-white shadow-lg rounded-xl p-8 w-full max-w-md">
-        <h1 className="text-3xl font-bold mb-2">
-          Smart Vocabulary Builder
-        </h1>
+    <div className="login-container">
+      <div className="login-form">
+        <div className="logo">📚</div>
 
-        <p className="text-gray-500 mb-6">
-          Login to continue
-        </p>
+        <h2>Smart Vocabulary Builder</h2>
 
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-4"
-        >
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={form.email}
-            onChange={handleChange}
-            className="w-full border rounded-lg p-3"
-            required
-          />
+        <p>Login to continue learning</p>
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            value={form.password}
-            onChange={handleChange}
-            className="w-full border rounded-lg p-3"
-            required
-          />
+        <form onSubmit={handleSubmit}>
+          <div className="input-group">
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              value={form.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="input-group">
+            <label>Password</label>
+
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              value={form.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-actions">
+            <a href="/" className="forgot-link">
+              Forgot Password?
+            </a>
+          </div>
 
           <button
             type="submit"
+            className="login-button"
             disabled={loading}
-            className="w-full bg-black text-white p-3 rounded-lg"
           >
             {loading
               ? "Signing In..."
               : "Login"}
           </button>
         </form>
+
+        <div className="signup-redirect">
+          Don't have an account?{" "}
+          <a href="/register">
+            Create Account
+          </a>
+        </div>
       </div>
     </div>
   );
