@@ -1,15 +1,13 @@
 import { useState } from "react";
 
-export default function ReviewCard({
-  word,
-  onReview,
-}) {
-  const [revealed, setRevealed] =
-    useState(false);
+export default function ReviewCard({ word, onReview }) {
+  const [revealed, setRevealed] = useState(false);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-6">
-      <h2 className="text-3xl font-bold">
+    // <div className="bg-white rounded-xl shadow-sm p-6">
+    <div className="bg-white rounded-[16px] shadow-lg border p-10">
+      {/* <h2 className="text-3xl font-bold"> */}
+      <h2 className="text-5xl font-black text-center">
         {word.word}
       </h2>
 
@@ -18,7 +16,7 @@ export default function ReviewCard({
           onClick={() =>
             setRevealed(true)
           }
-          className="mt-6 bg-black text-white px-5 py-3 rounded-lg"
+          className="mt-8 px-8 py-3 bg-black text-white rounded-2xl font-semibold hover:scale-105 transition"
         >
           Reveal
         </button>
@@ -46,13 +44,13 @@ export default function ReviewCard({
             </div>
           )}
 
-          <div className="flex gap-4 mt-8">
+          {/* <div className="flex gap-4 mt-8">
             <button
               onClick={() =>
                 onReview("correct")
               }
               className="flex-1 bg-green-600 text-white py-3 rounded-lg"
-            >
+              >
               Got It Right
             </button>
 
@@ -61,8 +59,27 @@ export default function ReviewCard({
                 onReview("wrong")
               }
               className="flex-1 bg-red-600 text-white py-3 rounded-lg"
-            >
+              >
               Needs Work
+            </button>
+          </div> */}
+          <div className="grid grid-cols-2 gap-4 mt-8">
+            <button
+              onClick={() =>
+                onReview("correct")
+              }
+              className="bg-emerald-600 hover:bg-emerald-800 text-white py-4 rounded-2xl font-semibold"
+            >
+              ✅ Got It Right
+            </button>
+
+            <button
+                onClick={() =>
+                  onReview("wrong")
+                }
+              className="bg-red-500 hover:bg-red-600 text-white py-4 rounded-2xl font-semibold"
+            >
+              ❌ Needs Work
             </button>
           </div>
         </>

@@ -3,28 +3,29 @@ export default function DevModeToggle({
   onChange,
 }) {
   return (
-    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-      <div className="flex items-center gap-3">
+    <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
+      <label className="flex items-center gap-3 cursor-pointer">
         <input
           type="checkbox"
           checked={enabled}
           onChange={(e) =>
             onChange(e.target.checked)
           }
+          className="w-5 h-5"
         />
 
-        <div>
-          <p className="font-medium">
-            Dev Mode
-          </p>
+        <span className="font-semibold text-slate-800">
+          Developer Test Mode
+        </span>
+      </label>
 
-          <p className="text-sm text-gray-600">
-            Wrong = 1 minute
-            <br />
-            Correct = 3 minutes
-          </p>
-        </div>
-      </div>
+      <p className="mt-3 text-sm text-slate-600">
+        Wrong Answer → 1 Minute
+      </p>
+
+      <p className="text-sm text-slate-600">
+        Correct Answer → 3 Minutes
+      </p>
     </div>
   );
 }

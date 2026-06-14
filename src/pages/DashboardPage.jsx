@@ -19,7 +19,7 @@ export default function DashboardPage() {
   const { data, isLoading, isError } = useWords();
 
   // Guard rails for data structure types
-  const words = Array.isArray(data) ? data : data?.words || [];
+  const words = Array.isArray(data) ? data : data?.data || [];
 
   // Precision matching for full day bounds 
   const dueToday = words.filter((word) => {
@@ -43,7 +43,7 @@ export default function DashboardPage() {
         {/* Modern Welcome Banner */}
         <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-[2rem] p-8 md:p-10 shadow-xl shadow-slate-950/10 border border-slate-800">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30" />
-          <div className="relative z-10 max-w-2xl">
+          <div className="relative z-10 max-w-2xl ">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 backdrop-blur-md mb-4">
               <Compass className="w-3.5 h-3.5" /> Spaced Repetition Engine Active
             </span>
